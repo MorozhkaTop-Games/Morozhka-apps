@@ -60,6 +60,13 @@
     "shooter": "Disparos",
     "other": "Otro"
   },
+    "tag": {
+    "шутер": "shooter",
+    "экшен": "acción",
+    "аркада": "arcade",
+    "казуальная": "casual",
+    "2D": "2D"
+  },
   "publish": {
     "title": "Publicar una app",
     "subtitle": "Lee las reglas y rellena el formulario — las solicitudes se procesan a mano.",
