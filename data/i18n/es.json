@@ -46,14 +46,28 @@
     "download": "Descargar APK",
     "download_soon": "Pronto"
   },
+  "genre": {
+    "arcade": "Arcade",
+    "puzzle": "Puzle",
+    "action": "Acción",
+    "strategy": "Estrategia",
+    "rpg": "RPG",
+    "simulation": "Simulación",
+    "racing": "Carreras",
+    "adventure": "Aventura",
+    "horror": "Terror",
+    "platformer": "Plataformas",
+    "shooter": "Disparos",
+    "other": "Otro"
+  },
   "publish": {
     "title": "Publicar una app",
     "subtitle": "Lee las reglas y rellena el formulario — las solicitudes se procesan a mano.",
-    "rules": "Reglas",
-    "rules_title": "Reglas de publicación",
-    "form": "Formulario de solicitud",
+    "rules": "01 · Reglas",
+    "form": "02 · Formulario de solicitud",
     "form_title": "Solicitud",
-    "open": "Abrir"
+    "open": "Abrir",
+    "rules_loading": "Cargando reglas…"
   },
   "footer": "© 2026 Morozhka Apps"
 }
