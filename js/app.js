@@ -12,6 +12,36 @@ function fallbackLetter(title) {
   return esc((title || '?').trim().charAt(0).toUpperCase());
 }
 
+function loc(obj, key) {
+  const lang = document.documentElement.lang || 'ru';
+  if (obj && obj[`${key}_${lang}`] != null) return obj[`${key}_${lang}`];
+  if (obj && obj[key] != null) return obj[key];
+  return '';
+}
+
+function genreLabel(g) {
+  if (!g) return '';
+  return t('genre.' + g, g);
+}
+
+// «12.4 МБ» → «12.4 MB» в зависимости от языка
+function localizeSize(sizeStr) {
+  if (!sizeStr) return '';
+  const lang = document.documentElement.lang || 'ru';
+  const map = {
+    ru: { 'МБ': 'МБ', 'КБ': 'КБ', 'ГБ': 'ГБ' },
+    en: { 'МБ': 'MB', 'КБ': 'KB', 'ГБ': 'GB' },
+    be: { 'МБ': 'МБ', 'КБ': 'КБ', 'ГБ': 'ГБ' },
+    uk: { 'МБ': 'МБ', 'КБ': 'КБ', 'ГБ': 'ГБ' },
+    de: { 'МБ': 'MB', 'КБ': 'KB', 'ГБ': 'GB' },
+    es: { 'МБ': 'MB', 'КБ': 'KB', 'ГБ': 'GB' },
+  };
+  const table = map[lang] || map.ru;
+  let out = sizeStr;
+  for (const k in table) out = out.split(k).join(table[k]);
+  return out;
+}
+
 let currentApp = null;
 
 async function load() {
@@ -27,7 +57,7 @@ async function load() {
       root.innerHTML = `<div class="empty">${esc(t('catalog.not_found'))}</div>`;
       return;
     }
-    document.title = `${currentApp.title} — Morozhka Apps`;
+    document.title = `${loc(currentApp, 'title')} — Morozhka Apps`;
     render(currentApp);
   } catch (e) {
     root.innerHTML = `<div class="empty">${esc(t('catalog.error'))}: ${esc(e.message)}</div>`;
@@ -40,8 +70,8 @@ function render(a) {
   const iconHTML = hasIcon
     ? `<img class="app-icon" src="${esc(a.icon)}" alt=""
             referrerpolicy="no-referrer"
-            onerror="this.outerHTML='<div class=\\'app-icon-fallback\\'>${fallbackLetter(a.title)}</div>'">`
-    : `<div class="app-icon-fallback">${fallbackLetter(a.title)}</div>`;
+            onerror="this.outerHTML='<div class=\\'app-icon-fallback\\'>${fallbackLetter(loc(a,'title'))}</div>'">`
+    : `<div class="app-icon-fallback">${fallbackLetter(loc(a,'title'))}</div>`;
 
   root.innerHTML = `
     <div class="app-detail">
@@ -49,19 +79,19 @@ function render(a) {
         <div class="app-top">
           ${iconHTML}
           <div>
-            <h1>${esc(a.title)}</h1>
+            <h1>${esc(loc(a, 'title'))}</h1>
             <div class="author-line">${esc(a.author || '')}</div>
             <div class="pill-row">
-              ${a.category ? `<span class="pill accent">${esc(a.category)}</span>` : ''}
+              ${a.category ? `<span class="pill accent">${esc(genreLabel(a.category))}</span>` : ''}
               ${(a.tags || []).map(tg => `<span class="pill">${esc(tg)}</span>`).join('')}
             </div>
           </div>
         </div>
 
-        ${a.description ? `
+        ${a.description || loc(a,'description') ? `
         <div class="section">
           <div class="section-title">${esc(t('app.description'))}</div>
-          <p>${esc(a.description)}</p>
+          <p>${esc(loc(a, 'description'))}</p>
         </div>` : ''}
 
         ${(a.screenshots && a.screenshots.length) ? `
@@ -79,7 +109,7 @@ function render(a) {
           <div class="section-title">${esc(t('app.info'))}</div>
           <div class="info-grid">
             ${a.version ? `<div class="info-row"><span class="k">${esc(t('app.version'))}</span><span class="v">${esc(a.version)}</span></div>` : ''}
-            ${a.size ? `<div class="info-row"><span class="k">${esc(t('app.size'))}</span><span class="v">${esc(a.size)}</span></div>` : ''}
+            ${a.size ? `<div class="info-row"><span class="k">${esc(t('app.size'))}</span><span class="v">${esc(localizeSize(loc(a, 'size')))}</span></div>` : ''}
             ${a.updated_at ? `<div class="info-row"><span class="k">${esc(t('app.updated'))}</span><span class="v">${esc(a.updated_at)}</span></div>` : ''}
             <div class="info-row"><span class="k">${esc(t('app.status'))}</span><span class="v">${soon ? esc(t('app.soon')) : esc(t('app.available'))}</span></div>
           </div>
@@ -90,7 +120,7 @@ function render(a) {
         ${soon
           ? `<button class="download-btn download-btn-soon" disabled>${esc(t('app.download_soon'))}</button>`
           : `<a class="download-btn" href="${esc(a.download_url)}" target="_blank" rel="noopener">${esc(t('app.download'))}</a>`}
-        ${a.size ? `<div class="size">${esc(a.size)}</div>` : ''}
+        ${a.size ? `<div class="size">${esc(localizeSize(loc(a, 'size')))}</div>` : ''}
       </aside>
     </div>
   `;
