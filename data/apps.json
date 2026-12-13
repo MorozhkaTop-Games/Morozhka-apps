@@ -25,7 +25,7 @@
       "screenshots": [],
       "download_url": "",
       "download_available": false,
-      "tags": ["шутер", "скины", "дуэль"],
+      "tags": ["шутер"],
       "status": "soon",
       "age_rating": "6+"
     },
@@ -60,7 +60,7 @@
       ],
       "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Rumble-Sparks-2/RumbleSparks2_V1.4.apk",
       "download_available": true,
-      "tags": ["экшен", "2D", "коллекционирование"],
+      "tags": ["экшен", "2D"],
       "status": "published",
       "age_rating": "6+"
     },
@@ -88,7 +88,7 @@
       "screenshots": [],
       "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Rumble-Sparks/Rumble.Sparks_v1.0.6.4._mod_mod_src.apk",
       "download_available": true,
-      "tags": ["экшен", "мобильная"],
+      "tags": ["экшен","2D"],
       "status": "published",
       "age_rating": "6+"
     },
@@ -120,7 +120,7 @@
       ],
       "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Chaos-Arena/chaos.arena.apk",
       "download_available": true,
-      "tags": ["экшен", "арена"],
+      "tags": ["экшен", "2D"],
       "status": "published",
       "age_rating": "6+"
     },
@@ -148,7 +148,7 @@
       "screenshots": [],
       "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Hingry-Circle/Hungry.Circle.apk",
       "download_available": true,
-      "tags": ["аркада", "казуальная"],
+      "tags": ["аркада", "казуальная", "2D"],
       "status": "published",
       "age_rating": "6+"
     }
