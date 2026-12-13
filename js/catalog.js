@@ -13,6 +13,20 @@ function fallbackLetter(title) {
   return esc((title || '?').trim().charAt(0).toUpperCase());
 }
 
+// Локализация поля: ищет key_<lang>, затем key
+function loc(obj, key) {
+  const lang = document.documentElement.lang || 'ru';
+  if (obj && obj[`${key}_${lang}`] != null) return obj[`${key}_${lang}`];
+  if (obj && obj[key] != null) return obj[key];
+  return '';
+}
+
+// Перевод жанра: genre.arcade → «Аркада»
+function genreLabel(g) {
+  if (!g) return '';
+  return t('genre.' + g, g);
+}
+
 async function load() {
   try {
     const res = await fetch('data/apps.json', { cache: 'no-store' });
@@ -32,7 +46,7 @@ function renderFilters() {
   cats.forEach(cat => {
     const b = document.createElement('button');
     b.className = 'filter-btn' + (state.category === cat ? ' active' : '');
-    b.textContent = cat === 'all' ? t('catalog.all', 'Все') : cat;
+    b.textContent = cat === 'all' ? t('catalog.all') : genreLabel(cat);
     b.onclick = () => { state.category = cat; renderFilters(); render(); };
     filters.appendChild(b);
   });
@@ -61,12 +75,12 @@ function render() {
       <a class="app-card" href="app.html?slug=${encodeURIComponent(a.slug)}">
         ${iconHTML}
         <div class="body">
-          <h3>${esc(a.title)}</h3>
+          <h3>${esc(loc(a, 'title'))}</h3>
           <div class="author">${esc(a.author || '')}</div>
-          <div class="short">${esc(a.short || '')}</div>
+          <div class="short">${esc(loc(a, 'short'))}</div>
           <div class="meta">
             ${a.version ? `<span>v${esc(a.version)}</span>` : ''}
-            ${a.size ? `<span>${esc(a.size)}</span>` : ''}
+            ${a.size ? `<span>${esc(loc(a, 'size'))}</span>` : ''}
             ${soon ? `<span class="soon">${esc(t('catalog.soon'))}</span>` : ''}
           </div>
         </div>
