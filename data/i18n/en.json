@@ -60,6 +60,13 @@
     "shooter": "Shooter",
     "other": "Other"
   },
+    "tag": {
+    "шутер": "shooter",
+    "экшен": "action",
+    "аркада": "arcade",
+    "казуальная": "casual",
+    "2D": "2D"
+  },
   "publish": {
     "title": "Publishing an app",
     "subtitle": "Read the rules, then fill the form — requests are processed by hand.",
