@@ -46,14 +46,28 @@
     "download": "APK herunterladen",
     "download_soon": "Bald"
   },
+  "genre": {
+    "arcade": "Arcade",
+    "puzzle": "Puzzle",
+    "action": "Action",
+    "strategy": "Strategie",
+    "rpg": "Rollenspiel",
+    "simulation": "Simulation",
+    "racing": "Rennen",
+    "adventure": "Abenteuer",
+    "horror": "Horror",
+    "platformer": "Plattformspiel",
+    "shooter": "Shooter",
+    "other": "Sonstiges"
+  },
   "publish": {
     "title": "App veröffentlichen",
     "subtitle": "Lies die Regeln und fülle das Formular aus — Anfragen werden von Hand bearbeitet.",
-    "rules": "Regeln",
-    "rules_title": "Veröffentlichungsregeln",
-    "form": "Anfrageformular",
+    "rules": "01 · Regeln",
+    "form": "02 · Anfrageformular",
     "form_title": "Anfrage",
-    "open": "Öffnen"
+    "open": "Öffnen",
+    "rules_loading": "Regeln werden geladen…"
   },
   "footer": "© 2026 Morozhka Apps"
 }
