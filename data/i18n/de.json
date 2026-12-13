@@ -1,0 +1,59 @@
+{
+  "nav": { "catalog": "Katalog", "publish": "Veröffentlichen" },
+  "theme": {
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "winter": "Winter"
+  },
+  "home": {
+    "script": "frohe Feiertage!",
+    "title_1": "Ein kleiner Laden",
+    "title_2": "handverlesener Spiele",
+    "desc": "Nur Apps, die wir selbst geprüft haben — direkt von den Autoren. Keine Viren, kein Ballast, kein Lärm.",
+    "cta_catalog": "Katalog öffnen",
+    "cta_publish": "App veröffentlichen",
+    "about_title": "Was dich erwartet",
+    "about_1_title": "Spiele, die es wert sind",
+    "about_1_text": "Eine kurze Liste — aber jedes Spiel ist von Hand ausgewählt, nicht von einem Algorithmus.",
+    "about_2_title": "Autoren erreichbar",
+    "about_2_text": "Jedes Spiel nennt seinen Autor. Fragen und Feedback gehen direkt an die Entwickler.",
+    "about_3_title": "Keine Überraschungen",
+    "about_3_text": "Downloads über GitHub Releases, offene Dateigrößen, ehrliche Versionen.",
+    "footer_note": "Von Hand gemacht. Wird aktualisiert, sobald neue Spiele erscheinen."
+  },
+  "catalog": {
+    "title": "Katalog",
+    "subtitle": "Wähle einen Bereich",
+    "all": "Alle",
+    "empty": "Noch leer",
+    "loading": "Lädt…",
+    "error": "Katalog konnte nicht geladen werden",
+    "soon": "bald",
+    "not_found": "App nicht gefunden",
+    "not_set": "Keine App angegeben"
+  },
+  "app": {
+    "description": "Beschreibung",
+    "screenshots": "Screenshots",
+    "info": "Info",
+    "version": "Version",
+    "size": "Größe",
+    "updated": "Aktualisiert",
+    "status": "Status",
+    "available": "verfügbar",
+    "soon": "bald",
+    "download": "APK herunterladen",
+    "download_soon": "Bald"
+  },
+  "publish": {
+    "title": "App veröffentlichen",
+    "subtitle": "Lies die Regeln und fülle das Formular aus — Anfragen werden von Hand bearbeitet.",
+    "rules": "Regeln",
+    "rules_title": "Veröffentlichungsregeln",
+    "form": "Anfrageformular",
+    "form_title": "Anfrage",
+    "open": "Öffnen"
+  },
+  "footer": "© 2026 Morozhka Apps"
+}
