@@ -1,0 +1,59 @@
+{
+  "nav": { "catalog": "Catalog", "publish": "Publish" },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "winter": "Winter"
+  },
+  "home": {
+    "script": "happy holidays!",
+    "title_1": "A small shop of",
+    "title_2": "handpicked games",
+    "desc": "Only apps that we've checked ourselves, straight from the authors. No viruses, no clutter, no noise.",
+    "cta_catalog": "Browse the catalog",
+    "cta_publish": "Publish an app",
+    "about_title": "What's inside",
+    "about_1_title": "Games worth trying",
+    "about_1_text": "A short list — but every game is picked by hand, not by an algorithm.",
+    "about_2_title": "Authors reachable",
+    "about_2_text": "Every game lists its author. Questions and feedback go straight to the developer.",
+    "about_3_title": "No surprises",
+    "about_3_text": "Downloads via GitHub Releases, open file sizes, honest versions.",
+    "footer_note": "Made by hand. Updated as new games arrive."
+  },
+  "catalog": {
+    "title": "Catalog",
+    "subtitle": "Pick a section",
+    "all": "All",
+    "empty": "Nothing here yet",
+    "loading": "Loading…",
+    "error": "Could not load the catalog",
+    "soon": "soon",
+    "not_found": "App not found",
+    "not_set": "No app specified"
+  },
+  "app": {
+    "description": "Description",
+    "screenshots": "Screenshots",
+    "info": "Info",
+    "version": "Version",
+    "size": "Size",
+    "updated": "Updated",
+    "status": "Status",
+    "available": "available",
+    "soon": "soon",
+    "download": "Download APK",
+    "download_soon": "Coming soon"
+  },
+  "publish": {
+    "title": "Publishing an app",
+    "subtitle": "Read the rules, then fill the form — requests are processed by hand.",
+    "rules": "Rules",
+    "rules_title": "Publishing rules",
+    "form": "Request form",
+    "form_title": "Request",
+    "open": "Open"
+  },
+  "footer": "© 2026 Morozhka Apps"
+}
