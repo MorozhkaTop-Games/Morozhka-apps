@@ -1,1 +1,56 @@
+VERÖFFENTLICHUNGSREGELN
+Morozhka Apps ist eine Plattform zum Veröffentlichen und Herunterladen kostenloser Spiele und Apps. Mit der Veröffentlichung deines Projekts stimmst du diesen Regeln zu.
 
+1. ALLGEMEINE ANFORDERUNGEN
+1.1. Nur eigene Apps. Du darfst nur Spiele und Apps veröffentlichen, die du selbst erstellt hast. Das Veröffentlichen fremder Werke ohne ausdrückliche schriftliche Erlaubnis ist verboten.
+1.2. Kostenlose Apps. Alle Apps auf der Website müssen vollständig kostenlos sein. Keine versteckten Gebühren. Wenn das Spiel Spenden enthält, muss dies in der Beschreibung angegeben werden.
+1.3. Sicherheit. Die App darf keine Viren, schädlichen Code, Spyware oder aufdringliche Werbung enthalten.
+
+2. ALTERSBESCHRÄNKUNGEN
+Keine Spenden, keine Gewalt, keine gruseligen Szenen — 7+
+Spenden, auch nur kosmetische — 7+
+Gewalt, Grausamkeit, erschreckende Inhalte — 12+
+2.1. Spiele mit 18+ sind verboten.
+2.2. Der Autor muss bei der Veröffentlichung die richtige Altersfreigabe angeben.
+
+3. APP-BESCHREIBUNG
+3.1. Titel. Der Titel muss klar, kurz sein und den Zweck der App widerspiegeln.
+3.2. Beschreibung. Die Beschreibung muss klar und wahrheitsgemäß sein. Gib an: Genre, Kernmechaniken, Spenden, Werbung, Altersfreigabe.
+3.3. Screenshots. Füge mindestens 2–3 Screenshots mit Gameplay hinzu.
+3.4. Icon. Das Icon muss hell, erkennbar sein und zum Stil des Spiels passen.
+
+4. WIE MAN VERÖFFENTLICHT
+4.1. Datei einreichen. Der Autor reicht die Spieldatei (APK, EXE) über ein Google-Formular ein.
+4.2. Download-Link. Nach der Prüfung erstellt die Administration einen Download-Link und platziert ihn auf der Spielseite.
+4.3. Veröffentlichung. Nach der Prüfung erscheint das Spiel auf der Website. Der Autor wird benachrichtigt.
+4.4. Updates. Bei einer Aktualisierung reicht der Autor die Datei erneut über das Formular ein.
+
+5. VERBOTENE INHALTE
+Verboten: vulgäre Sprache, unanständige Bilder, Förderung von Drogen und Alkohol, politische oder religiöse Propaganda, Beleidigung nationaler und kultureller Gefühle.
+5.2. Apps mit versteckten Gebühren, Viren, Spyware, Phishing-Links, aufdringlicher Werbung sind verboten.
+5.3. Das Veröffentlichen von Apps, die Urheberrechte Dritter verletzen, ist verboten.
+
+6. VERÖFFENTLICHUNGSBEDINGUNGEN
+6.1. Die Veröffentlichung ist kostenlos.
+6.2. Alle Apps werden von der Administration vorab geprüft.
+6.3. Die App bleibt auf der Website, bis der Autor um Entfernung bittet.
+6.4. Bei der Veröffentlichung wird der Name (Nickname) des Autors angegeben. Der Autor behält alle Rechte an seiner App.
+
+7. PFLICHTEN DES AUTORS
+7.1. Aktualität. Der Autor muss die Beschreibung aktuell halten und Updates rechtzeitig einreichen.
+7.2. Ehrlichkeit. Der Autor darf Nutzer nicht irreführen.
+7.3. Benachrichtigung. Wurde das Spiel entfernt, muss der Autor die Administration benachrichtigen.
+
+8. RECHTE DER ADMINISTRATION
+8.1. Die Administration kann eine App bei Regelverstößen ohne Vorwarnung entfernen.
+8.2. Die Administration kann Beschreibung, Screenshots oder Kategorie ändern.
+8.3. Die Administration haftet nicht für die Inhalte der von Autoren bereitgestellten Dateien.
+8.4. Die Administration kann die Website ohne vorherige Ankündigung schließen oder ändern.
+
+9. SCHLUSSBESTIMMUNGEN
+9.1. Mit der Veröffentlichung einer App stimmst du diesen Regeln zu.
+9.2. Die Regeln können geändert werden. Änderungen werden auf der Website bekannt gegeben.
+9.3. Bei Verstößen kann die Administration die App entfernen oder den Autor sperren.
+9.4. Alle Streitigkeiten werden individuell über die Administration geklärt.
+
+Danke, dass du Morozhka Apps wählst!
