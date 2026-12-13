@@ -1,0 +1,59 @@
+{
+  "nav": { "catalog": "Catálogo", "publish": "Publicar" },
+  "theme": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "winter": "Invierno"
+  },
+  "home": {
+    "script": "¡felices fiestas!",
+    "title_1": "Una pequeña tienda de",
+    "title_2": "juegos escogidos",
+    "desc": "Solo apps que hemos revisado a mano, directamente de sus autores. Sin virus, sin ruido, sin relleno.",
+    "cta_catalog": "Abrir el catálogo",
+    "cta_publish": "Publicar una app",
+    "about_title": "Qué encontrarás",
+    "about_1_title": "Juegos que vale la pena probar",
+    "about_1_text": "Una lista corta, pero cada juego está escogido a mano, no por un algoritmo.",
+    "about_2_title": "Autores accesibles",
+    "about_2_text": "Cada juego indica su autor. Preguntas y comentarios van directo al desarrollador.",
+    "about_3_title": "Sin sorpresas",
+    "about_3_text": "Descargas vía GitHub Releases, tamaños abiertos, versiones honestas.",
+    "footer_note": "Hecho a mano. Se actualiza cuando llegan nuevos juegos."
+  },
+  "catalog": {
+    "title": "Catálogo",
+    "subtitle": "Elige una sección",
+    "all": "Todos",
+    "empty": "Aún vacío",
+    "loading": "Cargando…",
+    "error": "No se pudo cargar el catálogo",
+    "soon": "pronto",
+    "not_found": "App no encontrada",
+    "not_set": "App no especificada"
+  },
+  "app": {
+    "description": "Descripción",
+    "screenshots": "Capturas",
+    "info": "Información",
+    "version": "Versión",
+    "size": "Tamaño",
+    "updated": "Actualizado",
+    "status": "Estado",
+    "available": "disponible",
+    "soon": "pronto",
+    "download": "Descargar APK",
+    "download_soon": "Pronto"
+  },
+  "publish": {
+    "title": "Publicar una app",
+    "subtitle": "Lee las reglas y rellena el formulario — las solicitudes se procesan a mano.",
+    "rules": "Reglas",
+    "rules_title": "Reglas de publicación",
+    "form": "Formulario de solicitud",
+    "form_title": "Solicitud",
+    "open": "Abrir"
+  },
+  "footer": "© 2026 Morozhka Apps"
+}
