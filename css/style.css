@@ -724,3 +724,45 @@ footer {
 [data-theme="winter"] .home-card:hover,
 [data-theme="winter"] .app-card:hover { background: #ffffff; }
 [data-theme="winter"] .home-card { border-color: #c9dff0; box-shadow: 0 6px 20px -16px rgba(74, 163, 224, 0.5); }
+/* --- Снежинки --- */
+#snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+.snowflake {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  display: block;
+  object-fit: contain;
+  opacity: 0.8;
+  will-change: transform;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift, 20px), 55vh, 0) rotate(calc(var(--rot, 180deg) * 0.5));
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 20px) * -0.4), 105vh, 0) rotate(var(--rot, 180deg));
+  }
+}
+
+@media (max-width: 720px) {
+  .snowflake { opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow-layer { display: none; }
+}
