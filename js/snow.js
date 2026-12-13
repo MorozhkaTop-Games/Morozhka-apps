@@ -1,20 +1,27 @@
-// Падающие снежинки. Подключается как модуль, сам себя запускает.
-(function () {
-  const IMG = 'snowicon.png';
-  const COUNT_DESKTOP = 28;
-  const COUNT_MOBILE = 12;
-  const isMobile = window.matchMedia('(max-width: 720px)').matches;
-  const count = isMobile ? COUNT_MOBILE : COUNT_DESKTOP;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
+import { getTheme } from './theme.js';
 
-  // Контейнер поверх всего, но не мешает кликам
-  const layer = document.createElement('div');
+const IMG = 'snowicon.png';
+const COUNT_DESKTOP = 26;
+const COUNT_MOBILE = 12;
+
+let layer = null;
+let running = false;
+
+function isWinter() {
+  return getTheme() === 'winter';
+}
+
+function rnd(min, max) { return Math.random() * (max - min) + min; }
+
+function create() {
+  if (layer) return;
+  layer = document.createElement('div');
   layer.id = 'snow-layer';
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
 
-  function rnd(min, max) { return Math.random() * (max - min) + min; }
+  const isMobile = window.matchMedia('(max-width: 720px)').matches;
+  const count = isMobile ? COUNT_MOBILE : COUNT_DESKTOP;
 
   for (let i = 0; i < count; i++) {
     const s = document.createElement('img');
@@ -22,29 +29,44 @@
     s.alt = '';
     s.className = 'snowflake';
     s.decoding = 'async';
-    s.loading = 'eager';
 
-    // Размер 10–22 px
     const size = rnd(10, 22);
-    s.width = size;
-    s.height = size;
     s.style.width = size + 'px';
     s.style.height = size + 'px';
-
-    // Позиция по X — по всему экрану
     s.style.left = rnd(0, 100) + 'vw';
 
-    // Длительность падения 12–28 сек
     const dur = rnd(12, 28);
     s.style.animationDuration = dur + 's';
-    // Задержка, чтобы снежинки не шли стеной
     s.style.animationDelay = (-Math.random() * dur) + 's';
-
-    // Небольшая горизонтальная качка и поворот
     s.style.setProperty('--drift', rnd(-40, 40) + 'px');
     s.style.setProperty('--rot', rnd(-180, 180) + 'deg');
-    s.style.opacity = rnd(0.5, 0.9).toFixed(2);
+    s.style.opacity = rnd(0.55, 0.9).toFixed(2);
 
     layer.appendChild(s);
   }
-})();
+  running = true;
+}
+
+function destroy() {
+  if (!layer) return;
+  layer.remove();
+  layer = null;
+  running = false;
+}
+
+function sync() {
+  if (isWinter()) {
+    if (!running) create();
+  } else {
+    if (running) destroy();
+  }
+}
+
+// Стартуем после того как тема установлена
+document.addEventListener('DOMContentLoaded', sync);
+
+// Реакция на смену темы
+window.addEventListener('themechange', sync);
+
+// Если тема «system» и ОС — тёмная, снежинки не нужны; только при явной winter
+sync();
