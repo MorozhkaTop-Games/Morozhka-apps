@@ -1,0 +1,23 @@
+{
+  "updated": "2026-01-15",
+  "apps": [
+    {
+      "slug": "example-app",
+      "title": "Example App",
+      "author": "Morozhka",
+      "author_slug": "morozhka",
+      "icon": "img/icons/example.png",
+      "category": "arcade",
+      "version": "1.0.0",
+      "size": "8.2 МБ",
+      "updated_at": "2026-01-10",
+      "short": "Пример приложения — замените на своё",
+      "description": "Это пример записи в data/apps.json.\n\nОтредактируйте файл, добавьте свои приложения — каталог обновится автоматически.",
+      "screenshots": [],
+      "download_url": "",
+      "download_available": false,
+      "tags": ["пример"],
+      "status": "soon"
+    }
+  ]
+}
