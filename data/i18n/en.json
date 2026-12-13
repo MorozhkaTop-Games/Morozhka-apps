@@ -46,14 +46,28 @@
     "download": "Download APK",
     "download_soon": "Coming soon"
   },
+  "genre": {
+    "arcade": "Arcade",
+    "puzzle": "Puzzle",
+    "action": "Action",
+    "strategy": "Strategy",
+    "rpg": "RPG",
+    "simulation": "Simulation",
+    "racing": "Racing",
+    "adventure": "Adventure",
+    "horror": "Horror",
+    "platformer": "Platformer",
+    "shooter": "Shooter",
+    "other": "Other"
+  },
   "publish": {
     "title": "Publishing an app",
     "subtitle": "Read the rules, then fill the form — requests are processed by hand.",
-    "rules": "Rules",
-    "rules_title": "Publishing rules",
-    "form": "Request form",
+    "rules": "01 · Rules",
+    "form": "02 · Request form",
     "form_title": "Request",
-    "open": "Open"
+    "open": "Open",
+    "rules_loading": "Loading rules…"
   },
   "footer": "© 2026 Morozhka Apps"
 }
