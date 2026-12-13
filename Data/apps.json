@@ -1,0 +1,23 @@
+{
+  "updated": "2026-01-15",
+  "apps": [
+    {
+      "slug": "my-game",
+      "title": "My Game",
+      "author": "Morozhka",
+      "author_slug": "morozhka",
+      "icon": "img/icons/my-game.png",
+      "category": "arcade",
+      "version": "1.2.0",
+      "size": "12.4 МБ",
+      "updated_at": "2026-01-10",
+      "short": "Короткое описание в одну строку для каталога",
+      "description": "Полное описание. Можно с \n переносами.",
+      "screenshots": ["img/screens/my-game-1.png", "img/screens/my-game-2.png"],
+      "download_url": "https://github.com/.../releases/download/v1.2.0/my-game.apk",
+      "download_available": true,
+      "tags": ["аркада", "пиксель-арт"],
+      "status": "published"
+    }
+  ]
+}
