@@ -1,1 +1,56 @@
+PUBLISHING RULES
+Morozhka Apps is a platform for publishing and downloading free games and apps. By publishing your project, you agree to these rules.
 
+1. GENERAL REQUIREMENTS
+1.1. Your own apps only. You may publish only games and apps you personally created. Publishing someone else's work without explicit written permission is forbidden.
+1.2. Free apps. All apps on the site must be completely free. No hidden fees. If the game has donations, this must be stated in the description.
+1.3. Safety. The app must not contain viruses, malicious code, spyware, or intrusive ads.
+
+2. AGE RATINGS
+No donations, no violence, no scary scenes — 7+
+Donations, even cosmetic only — 7+
+Violence, cruelty, frightening content — 12+
+2.1. 18+ games are forbidden.
+2.2. The author must specify the correct age rating when publishing.
+
+3. APP DESCRIPTION
+3.1. Title. The title must be clear, short and reflect the app's purpose.
+3.2. Description. The description must be clear and truthful. Include: genre, core mechanics, donations, ads, age rating.
+3.3. Screenshots. Add at least 2–3 screenshots showing gameplay.
+3.4. Icon. The icon must be bright, recognizable and match the game's style.
+
+4. HOW TO PUBLISH
+4.1. File submission. The author submits the game file (APK, EXE) via a Google Form.
+4.2. Download link. After review, the site administration creates a download link and places it on the game page.
+4.3. Publication. After review, the game appears on the site. The author is notified.
+4.4. Updates. When updating, the author submits the file again via the form.
+
+5. FORBIDDEN CONTENT
+Forbidden: profanity, indecent images, promotion of drugs and alcohol, political or religious propaganda, insulting national and cultural feelings.
+5.2. Apps with hidden fees, viruses, spyware, phishing links, intrusive ads are forbidden.
+5.3. Publishing apps that violate third-party copyrights is forbidden.
+
+6. PUBLICATION TERMS
+6.1. Publication is free.
+6.2. All apps undergo a preliminary review by the administration.
+6.3. The app stays on the site until the author asks to remove it.
+6.4. The author's name (nickname) is indicated upon publication. The author retains all rights to their app.
+
+7. AUTHOR'S RESPONSIBILITIES
+7.1. Relevance. The author must keep the description up to date and submit updates on time.
+7.2. Honesty. The author must not mislead users.
+7.3. Notification. If the game was removed, the author must notify the administration.
+
+8. ADMINISTRATION RIGHTS
+8.1. The administration may remove an app without warning for violating the rules.
+8.2. The administration may change the description, screenshots or category.
+8.3. The administration is not responsible for the content of files provided by authors.
+8.4. The administration may close the site or change its functionality without prior notice.
+
+9. FINAL PROVISIONS
+9.1. By publishing an app, you agree to these rules.
+9.2. The rules may be changed. Changes will be announced on the site.
+9.3. Violation may result in removal of the app or blocking of the author.
+9.4. All disputes are resolved individually by contacting the administration.
+
+Thank you for choosing Morozhka Apps!
