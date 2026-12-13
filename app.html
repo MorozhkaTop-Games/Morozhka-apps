@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="system">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Приложение — Morozhka Apps</title>
+  <title>Morozhka Apps</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'system';
+      var l = localStorage.getItem('lang') || 'ru';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.lang = l;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
   <header>
@@ -15,18 +23,19 @@
         Morozhka <em>Apps</em>
       </a>
       <nav>
-        <a href="catalog.html">Каталог</a>
-        <a href="publish.html">Публикация</a>
+        <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+        <a href="publish.html" data-i18n="nav.publish">Публикация</a>
       </nav>
+      <div class="header-controls"></div>
     </div>
   </header>
 
   <main class="container" id="content">
-    <div class="empty">Загрузка…</div>
+    <div class="empty" data-i18n="catalog.loading">Загрузка…</div>
   </main>
 
-  <footer><div class="container">© 2026 Morozhka Apps</div></footer>
-  <script type="module" src="js/app.js?v=19"></script>
-  <script type="module" src="js/nav.js?v=19"></script>
+  <footer><div class="container" data-i18n="footer">© 2026 Morozhka Apps</div></footer>
+  <script type="module" src="js/app.js?v=20"></script>
+  <script type="module" src="js/nav.js?v=20"></script>
 </body>
 </html>
