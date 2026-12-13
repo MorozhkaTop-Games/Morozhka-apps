@@ -1,3 +1,5 @@
+import { applyI18n, t } from './i18n.js';
+
 const root = document.getElementById('content');
 const slug = new URLSearchParams(location.search).get('slug');
 
@@ -6,71 +8,97 @@ function esc(s) {
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
+function fallbackLetter(title) {
+  return esc((title || '?').trim().charAt(0).toUpperCase());
+}
+
+let currentApp = null;
 
 async function load() {
-  if (!slug) { root.innerHTML = '<div class="empty">Приложение не указано</div>'; return; }
+  if (!slug) {
+    root.innerHTML = `<div class="empty">${esc(t('catalog.not_set'))}</div>`;
+    return;
+  }
   try {
     const res = await fetch('data/apps.json', { cache: 'no-store' });
     const data = await res.json();
-    const app = (data.apps || []).find(a => a.slug === slug);
-    if (!app) { root.innerHTML = '<div class="empty">Приложение не найдено</div>'; return; }
-    document.title = `${app.title} — Morozhka Apps`;
-    render(app);
+    currentApp = (data.apps || []).find(a => a.slug === slug);
+    if (!currentApp) {
+      root.innerHTML = `<div class="empty">${esc(t('catalog.not_found'))}</div>`;
+      return;
+    }
+    document.title = `${currentApp.title} — Morozhka Apps`;
+    render(currentApp);
   } catch (e) {
-    root.innerHTML = `<div class="empty">Ошибка: ${e.message}</div>`;
+    root.innerHTML = `<div class="empty">${esc(t('catalog.error'))}: ${esc(e.message)}</div>`;
   }
 }
 
 function render(a) {
   const soon = a.status === 'soon' || !a.download_available || !a.download_url;
+  const hasIcon = a.icon && (a.icon.startsWith('http') || a.icon.startsWith('/') || a.icon.startsWith('img/'));
+  const iconHTML = hasIcon
+    ? `<img class="app-icon" src="${esc(a.icon)}" alt=""
+            referrerpolicy="no-referrer"
+            onerror="this.outerHTML='<div class=\\'app-icon-fallback\\'>${fallbackLetter(a.title)}</div>'">`
+    : `<div class="app-icon-fallback">${fallbackLetter(a.title)}</div>`;
+
   root.innerHTML = `
     <div class="app-detail">
       <div>
         <div class="app-top">
-          <img class="app-icon" src="${a.icon || ''}" alt="" onerror="this.style.visibility='hidden'">
+          ${iconHTML}
           <div>
             <h1>${esc(a.title)}</h1>
             <div class="author-line">${esc(a.author || '')}</div>
             <div class="pill-row">
               ${a.category ? `<span class="pill accent">${esc(a.category)}</span>` : ''}
-              ${(a.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}
+              ${(a.tags || []).map(tg => `<span class="pill">${esc(tg)}</span>`).join('')}
             </div>
           </div>
         </div>
 
         ${a.description ? `
         <div class="section">
-          <div class="section-title">Описание</div>
+          <div class="section-title">${esc(t('app.description'))}</div>
           <p>${esc(a.description)}</p>
         </div>` : ''}
 
         ${(a.screenshots && a.screenshots.length) ? `
         <div class="section">
-          <div class="section-title">Скриншоты</div>
+          <div class="section-title">${esc(t('app.screenshots'))}</div>
           <div class="screenshots">
-            ${a.screenshots.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}
+            ${a.screenshots.map(s => `
+              <img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+                   onerror="this.style.display='none'">
+            `).join('')}
           </div>
         </div>` : ''}
 
         <div class="section">
-          <div class="section-title">Информация</div>
+          <div class="section-title">${esc(t('app.info'))}</div>
           <div class="info-grid">
-            ${a.version ? `<div class="info-row"><span class="k">Версия</span><span class="v">${esc(a.version)}</span></div>` : ''}
-            ${a.size ? `<div class="info-row"><span class="k">Размер</span><span class="v">${esc(a.size)}</span></div>` : ''}
-            ${a.updated_at ? `<div class="info-row"><span class="k">Обновлено</span><span class="v">${esc(a.updated_at)}</span></div>` : ''}
-            <div class="info-row"><span class="k">Статус</span><span class="v">${soon ? 'скоро' : 'доступно'}</span></div>
+            ${a.version ? `<div class="info-row"><span class="k">${esc(t('app.version'))}</span><span class="v">${esc(a.version)}</span></div>` : ''}
+            ${a.size ? `<div class="info-row"><span class="k">${esc(t('app.size'))}</span><span class="v">${esc(a.size)}</span></div>` : ''}
+            ${a.updated_at ? `<div class="info-row"><span class="k">${esc(t('app.updated'))}</span><span class="v">${esc(a.updated_at)}</span></div>` : ''}
+            <div class="info-row"><span class="k">${esc(t('app.status'))}</span><span class="v">${soon ? esc(t('app.soon')) : esc(t('app.available'))}</span></div>
           </div>
         </div>
       </div>
 
       <aside class="download-box">
         ${soon
-          ? `<button class="download-btn download-btn-soon" disabled>Скоро</button>`
-          : `<a class="download-btn" href="${esc(a.download_url)}" target="_blank" rel="noopener">Скачать APK</a>`}
+          ? `<button class="download-btn download-btn-soon" disabled>${esc(t('app.download_soon'))}</button>`
+          : `<a class="download-btn" href="${esc(a.download_url)}" target="_blank" rel="noopener">${esc(t('app.download'))}</a>`}
         ${a.size ? `<div class="size">${esc(a.size)}</div>` : ''}
       </aside>
     </div>
   `;
 }
 
-load();
+async function boot() {
+  await applyI18n();
+  await load();
+  window.addEventListener('contentlangchange', () => { if (currentApp) render(currentApp); });
+}
+boot();
