@@ -2,22 +2,22 @@
   "updated": "2026-01-15",
   "apps": [
     {
-      "slug": "my-game",
-      "title": "My Game",
+      "slug": "example-app",
+      "title": "Example App",
       "author": "Morozhka",
       "author_slug": "morozhka",
-      "icon": "img/icons/my-game.png",
+      "icon": "img/icons/example.png",
       "category": "arcade",
-      "version": "1.2.0",
-      "size": "12.4 МБ",
+      "version": "1.0.0",
+      "size": "8.2 МБ",
       "updated_at": "2026-01-10",
-      "short": "Короткое описание в одну строку для каталога",
-      "description": "Полное описание. Можно с \n переносами.",
-      "screenshots": ["img/screens/my-game-1.png", "img/screens/my-game-2.png"],
-      "download_url": "https://github.com/.../releases/download/v1.2.0/my-game.apk",
-      "download_available": true,
-      "tags": ["аркада", "пиксель-арт"],
-      "status": "published"
+      "short": "Пример приложения — замените на своё",
+      "description": "Это пример записи в data/apps.json.\n\nОтредактируйте файл, добавьте свои приложения — каталог обновится автоматически.",
+      "screenshots": [],
+      "download_url": "",
+      "download_available": false,
+      "tags": ["пример"],
+      "status": "soon"
     }
   ]
 }
