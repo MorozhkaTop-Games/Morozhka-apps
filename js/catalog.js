@@ -1,3 +1,5 @@
+import { applyI18n, t } from './i18n.js';
+
 const state = { apps: [], category: 'all' };
 const grid = document.getElementById('apps');
 const filters = document.getElementById('filters');
@@ -7,8 +9,6 @@ function esc(s) {
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
-
-// Заглушка: первая буква названия
 function fallbackLetter(title) {
   return esc((title || '?').trim().charAt(0).toUpperCase());
 }
@@ -16,13 +16,13 @@ function fallbackLetter(title) {
 async function load() {
   try {
     const res = await fetch('data/apps.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('JSON не найден');
+    if (!res.ok) throw new Error(t('catalog.error'));
     const data = await res.json();
     state.apps = (data.apps || []).filter(a => a.status !== 'hidden');
     renderFilters();
     render();
   } catch (e) {
-    grid.innerHTML = `<div class="empty">Не удалось загрузить каталог: ${esc(e.message)}</div>`;
+    grid.innerHTML = `<div class="empty">${esc(t('catalog.error'))}: ${esc(e.message)}</div>`;
   }
 }
 
@@ -32,7 +32,7 @@ function renderFilters() {
   cats.forEach(cat => {
     const b = document.createElement('button');
     b.className = 'filter-btn' + (state.category === cat ? ' active' : '');
-    b.textContent = cat === 'all' ? 'Все' : cat;
+    b.textContent = cat === 'all' ? t('catalog.all', 'Все') : cat;
     b.onclick = () => { state.category = cat; renderFilters(); render(); };
     filters.appendChild(b);
   });
@@ -44,13 +44,13 @@ function render() {
     : state.apps.filter(a => a.category === state.category);
 
   if (!list.length) {
-    grid.innerHTML = '<div class="empty">Пока пусто</div>';
+    grid.innerHTML = `<div class="empty">${esc(t('catalog.empty'))}</div>`;
     return;
   }
 
   grid.innerHTML = list.map(a => {
     const soon = a.status === 'soon' || !a.download_available || !a.download_url;
-    const hasIcon = a.icon && /^https?:\/\//i.test(a.icon) || (a.icon && !a.icon.startsWith('data:'));
+    const hasIcon = a.icon && (a.icon.startsWith('http') || a.icon.startsWith('/') || a.icon.startsWith('img/'));
     const iconHTML = hasIcon
       ? `<img class="icon" src="${esc(a.icon)}" alt="" loading="lazy"
               referrerpolicy="no-referrer"
@@ -67,7 +67,7 @@ function render() {
           <div class="meta">
             ${a.version ? `<span>v${esc(a.version)}</span>` : ''}
             ${a.size ? `<span>${esc(a.size)}</span>` : ''}
-            ${soon ? '<span class="soon">скоро</span>' : ''}
+            ${soon ? `<span class="soon">${esc(t('catalog.soon'))}</span>` : ''}
           </div>
         </div>
       </a>
@@ -75,4 +75,12 @@ function render() {
   }).join('');
 }
 
-load();
+async function boot() {
+  await applyI18n();
+  await load();
+  window.addEventListener('contentlangchange', () => {
+    renderFilters();
+    render();
+  });
+}
+boot();
