@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="system">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morozhka Apps — каталог игр для Android</title>
+  <title>Morozhka Apps</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'system';
+      var l = localStorage.getItem('lang') || 'ru';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.lang = l;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
   <header>
@@ -15,52 +23,58 @@
         Morozhka <em>Apps</em>
       </a>
       <nav>
-        <a href="catalog.html">Каталог</a>
-        <a href="publish.html">Публикация</a>
+        <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+        <a href="publish.html" data-i18n="nav.publish">Публикация</a>
       </nav>
+      <div class="header-controls"></div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="home">
       <div class="container">
-        <div class="hero-inner">
-          <div class="hero-script">с новым годом!</div>
-          <h1>Маленький магазин<br><em>избранных игр</em></h1>
-          <p class="hero-desc">
+        <div class="home-intro">
+          <div class="home-script" data-i18n="home.script">с новым годом!</div>
+          <h1>
+            <span data-i18n="home.title_1">Маленький магазин</span><br>
+            <em data-i18n="home.title_2">избранных игр</em>
+          </h1>
+          <p class="home-desc" data-i18n="home.desc">
             Только проверенные вручную приложения от самих авторов.
-            Без вирусов, без мусора, без лишних слов.
           </p>
-          <div class="hero-links">
-            <a href="catalog.html" class="btn-primary">Открыть каталог</a>
-            <a href="publish.html" class="btn-secondary">Опубликовать приложение</a>
+          <div class="home-links">
+            <a href="catalog.html" class="btn-primary" data-i18n="home.cta_catalog">Открыть каталог</a>
+            <a href="publish.html" class="btn-secondary" data-i18n="home.cta_publish">Опубликовать приложение</a>
           </div>
         </div>
 
-        <div class="hero-features">
-          <div class="feature">
-            <div class="feature-num">01 · SHIELD</div>
-            <h3>100% безопасность</h3>
-            <p>Все игры проверены вручную — никаких вирусов и слежки.</p>
+        <div class="home-about">
+          <h2 class="home-about-title" data-i18n="home.about_title">Что здесь есть</h2>
+          <div class="home-grid">
+            <article class="home-card">
+              <h3 data-i18n="home.about_1_title">Игры, которые стоит попробовать</h3>
+              <p data-i18n="home.about_1_text">Небольшая подборка — зато каждая игра отобрана руками.</p>
+            </article>
+            <article class="home-card">
+              <h3 data-i18n="home.about_2_title">Авторы на связи</h3>
+              <p data-i18n="home.about_2_text">У каждой игры указан автор. Вопросы — напрямую разработчику.</p>
+            </article>
+            <article class="home-card">
+              <h3 data-i18n="home.about_3_title">Никаких сюрпризов</h3>
+              <p data-i18n="home.about_3_text">Скачивание с GitHub Releases, открытые размеры файлов.</p>
+            </article>
           </div>
-          <div class="feature">
-            <div class="feature-num">02 · UNIQUE</div>
-            <h3>Уникальные проекты</h3>
-            <p>То, чего вы не найдёте в обычных магазинах приложений.</p>
-          </div>
-          <div class="feature">
-            <div class="feature-num">03 · HONEST</div>
-            <h3>Честно и просто</h3>
-            <p>Без рекламных вставок и скрытых подписок.</p>
-          </div>
+          <p class="home-note" data-i18n="home.footer_note">
+            Сделано вручную. Обновляется по мере появления новых игр.
+          </p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">© 2026 Morozhka Apps</div>
+    <div class="container" data-i18n="footer">© 2026 Morozhka Apps</div>
   </footer>
-  <script type="module" src="js/nav.js?v=19"></script>
+  <script type="module" src="js/nav.js?v=20"></script>
 </body>
 </html>
