@@ -8,5 +8,6 @@ document.querySelectorAll('nav a').forEach(a => {
   else a.classList.remove('active');
 });
 
+// Сначала контролы (синхронно), потом переводы страницы (асинхронно)
 mountControls();
 applyI18n();
