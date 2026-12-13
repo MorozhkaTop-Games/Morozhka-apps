@@ -1,5 +1,5 @@
 import { getTheme, setTheme, getLang, setLang } from './theme.js';
-import { applyI18n, t } from './i18n.js';
+import { loadLocale } from './i18n.js';
 
 const LANGS = [
   { code: 'ru', label: 'Русский' },
@@ -11,20 +11,22 @@ const LANGS = [
 ];
 
 const THEMES = [
-  { code: 'system', key: 'theme.system' },
-  { code: 'light',  key: 'theme.light' },
-  { code: 'dark',   key: 'theme.dark' },
-  { code: 'winter', key: 'theme.winter' },
+  { code: 'system', key: 'theme.system', fallback: 'Системная' },
+  { code: 'light',  key: 'theme.light',  fallback: 'Светлая'   },
+  { code: 'dark',   key: 'theme.dark',   fallback: 'Тёмная'    },
+  { code: 'winter', key: 'theme.winter', fallback: 'Зимняя'    },
 ];
 
 export function mountControls() {
   const host = document.querySelector('.header-controls');
   if (!host) {
-    console.warn('[ui] .header-controls не найден в DOM');
+    console.warn('[ui] .header-controls не найден');
     return;
   }
 
-  // Собираем <select> для языка
+  host.innerHTML = '';
+
+  // Язык
   const langSelect = document.createElement('select');
   langSelect.className = 'ctrl-select';
   langSelect.setAttribute('aria-label', 'Language');
@@ -37,11 +39,10 @@ export function mountControls() {
   langSelect.value = getLang();
   langSelect.addEventListener('change', () => {
     setLang(langSelect.value);
-    // перезагружаем переводы и страницу, чтобы всё обновилось синхронно
     location.reload();
   });
 
-  // Собираем <select> для темы
+  // Тема — текст сразу из fallback
   const themeSelect = document.createElement('select');
   themeSelect.className = 'ctrl-select';
   themeSelect.setAttribute('aria-label', 'Theme');
@@ -49,6 +50,8 @@ export function mountControls() {
     const opt = document.createElement('option');
     opt.value = tm.code;
     opt.dataset.i18nKey = tm.key;
+    opt.dataset.fallback = tm.fallback;
+    opt.textContent = tm.fallback; // ← сразу видно
     themeSelect.appendChild(opt);
   });
   themeSelect.value = getTheme();
@@ -56,28 +59,28 @@ export function mountControls() {
     setTheme(themeSelect.value);
   });
 
-  host.innerHTML = '';
   host.appendChild(langSelect);
   host.appendChild(themeSelect);
 
-  // Заполняем подписи тем из i18n
-  fillThemeLabels(themeSelect);
+  // Переводим в фоне (не блокирует рендер)
+  translateThemeOptions(themeSelect);
 
-  // При смене языка (если не через reload) — обновить подписи
-  window.addEventListener('langchange', () => fillThemeLabels(themeSelect));
-
-  // Выставляем data-theme ещё раз на случай, если inline-скрипт не сработал
   if (!document.documentElement.hasAttribute('data-theme')) {
     setTheme(getTheme());
   }
 }
 
-function fillThemeLabels(select) {
-  select.querySelectorAll('option').forEach(opt => {
-    const key = opt.dataset.i18nKey;
-    if (key) {
-      const val = t(key, '');
-      if (val) opt.textContent = val;
-    }
-  });
+async function translateThemeOptions(select) {
+  try {
+    const data = await loadLocale();
+    select.querySelectorAll('option').forEach(opt => {
+      const key = opt.dataset.i18nKey;
+      if (!key) return;
+      const val = key.split('.').reduce((o, k) => (o == null ? o[k] : o[k]), data);
+      if (typeof val === 'string' && val) opt.textContent = val;
+    });
+  } catch (e) {
+    // нет словаря — остаются fallback'и, ничего страшного
+    console.warn('[ui] themes not translated:', e.message);
+  }
 }
