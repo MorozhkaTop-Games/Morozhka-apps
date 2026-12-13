@@ -83,7 +83,7 @@ function render(a) {
             <div class="author-line">${esc(a.author || '')}</div>
             <div class="pill-row">
               ${a.category ? `<span class="pill accent">${esc(genreLabel(a.category))}</span>` : ''}
-              ${(a.tags || []).map(tg => `<span class="pill">${esc(tg)}</span>`).join('')}
+              ${(a.tags || []).map(tg => `<span class="pill">${esc(t('tag.' + tg, tg))}</span>`).join('')}
             </div>
           </div>
         </div>
