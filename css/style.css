@@ -735,3 +735,189 @@ footer {
 [data-theme="winter"] .rules-box { background: rgba(255, 255, 255, 0.72); }
 [data-theme="winter"] .home-card:hover,
 [data-theme="winter"] .app-card:hover { background: #ffffff; }
+/* ========================================================
+   ФИКС КАРТОЧКИ ПРИЛОЖЕНИЯ (мобильный + ПК)
+   ======================================================== */
+
+/* 1. Сетка не должна растягиваться под содержимое */
+.app-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 36px;
+  padding: 40px 0 64px;
+  align-items: start;
+  min-width: 0;
+}
+.app-detail > div {
+  min-width: 0;             /* критично: иначе длинные строки раздувают колонку */
+  max-width: 100%;
+}
+.app-detail aside {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 2. На средних/маленьких экранах — одна колонка */
+@media (max-width: 900px) {
+  .app-detail {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* 3. Верхний блок: иконка + название */
+.app-top {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  min-width: 0;
+}
+.app-top > div {
+  min-width: 0;             /* чтобы заголовок переносился, а не вылезал */
+  flex: 1;
+}
+.app-top h1 {
+  font-size: clamp(22px, 4.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;  /* длинные слова не ломают вёрстку */
+  word-break: break-word;
+}
+
+/* 4. Иконка не должна сжиматься */
+.app-top img.app-icon,
+.app-top .app-icon-fallback {
+  width: 84px;
+  height: 84px;
+  min-width: 84px;
+  min-height: 84px;
+  flex: 0 0 84px;
+}
+
+/* 5. На телефоне — иконка сверху, текст по центру */
+@media (max-width: 640px) {
+  .app-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .app-top > div {
+    width: 100%;
+    flex: none;
+  }
+  .pill-row { justify-content: center; }
+}
+
+/* 6. Описание переносится, не вылезает */
+.section p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+/* 7. Скриншоты: горизонтальный скролл, не выходят за контейнер */
+.screenshots {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.screenshots img {
+  height: 200px;
+  max-height: 200px;
+  width: auto;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface-2);
+  object-fit: contain;
+}
+@media (max-width: 640px) {
+  .screenshots img { height: 160px; max-height: 160px; }
+}
+
+/* 8. Info-grid — на узком экране одна колонка */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+@media (max-width: 480px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+.info-row {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.info-row .k { color: var(--muted); font-size: 13.5px; flex-shrink: 0; }
+.info-row .v {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+/* 9. Блок скачивания — sticky на ПК, обычный на мобильном */
+.download-box {
+  position: sticky;
+  top: 88px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .download-box {
+    position: static;
+    top: auto;
+  }
+}
+
+/* 10. Кнопка скачивания — не выезжает */
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  padding: 13px;
+  box-sizing: border-box;
+  font-size: 14.5px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+/* 11. Тёмная и зимняя тема — перекрытие фона download-box */
+[data-theme="dark"] .download-box,
+[data-theme="system"] .download-box { background: rgba(23, 33, 44, 0.72); }
+[data-theme="winter"] .download-box { background: rgba(255, 255, 255, 0.72); }
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .download-box { background: rgba(23, 33, 44, 0.72); }
+}
