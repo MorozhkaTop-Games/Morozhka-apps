@@ -1,11 +1,19 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="system">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Публикация — Morozhka Apps</title>
+  <title>Morozhka Apps</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'system';
+      var l = localStorage.getItem('lang') || 'ru';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.lang = l;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
   <header>
@@ -15,25 +23,26 @@
         Morozhka <em>Apps</em>
       </a>
       <nav>
-        <a href="catalog.html">Каталог</a>
-        <a href="publish.html" class="active">Публикация</a>
+        <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+        <a href="publish.html" class="active" data-i18n="nav.publish">Публикация</a>
       </nav>
+      <div class="header-controls"></div>
     </div>
   </header>
 
   <main class="container" style="max-width:820px;padding-top:24px;padding-bottom:64px">
     <div class="page-header">
-      <h1>Публикация приложения</h1>
-      <p>Прочитайте правила и заполните форму — заявка обрабатывается вручную.</p>
+      <h1 data-i18n="publish.title">Публикация приложения</h1>
+      <p data-i18n="publish.subtitle">Прочитайте правила и заполните форму.</p>
     </div>
 
     <div class="section">
-      <div class="section-title">01 · Правила</div>
+      <div class="section-title" data-i18n="publish.rules">01 · Правила</div>
       <div class="embed-wrap">
         <div class="embed-header">
-          <h3>Правила публикации</h3>
+          <h3 data-i18n="publish.rules_title">Правила публикации</h3>
           <a href="https://docs.google.com/document/d/13KsKsz5v8U-vb3p32zFe8gwLR6K6ytgnAaxhnv-s720/edit?usp=sharing"
-             target="_blank" class="btn-ghost btn-sm">Открыть</a>
+             target="_blank" class="btn-ghost btn-sm" data-i18n="publish.open">Открыть</a>
         </div>
         <iframe src="https://docs.google.com/document/d/13KsKsz5v8U-vb3p32zFe8gwLR6K6ytgnAaxhnv-s720/edit?embedded=true"
                 height="480" loading="lazy"></iframe>
@@ -41,12 +50,12 @@
     </div>
 
     <div class="section">
-      <div class="section-title">02 · Форма заявки</div>
+      <div class="section-title" data-i18n="publish.form">02 · Форма заявки</div>
       <div class="embed-wrap">
         <div class="embed-header">
-          <h3>Заявка</h3>
+          <h3 data-i18n="publish.form_title">Заявка</h3>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLScTK-kN09mTVpGyAkB-Z28nZbETzqvYVmSvu2VCEB-wc2A8jQ/viewform"
-             target="_blank" class="btn-ghost btn-sm">Открыть</a>
+             target="_blank" class="btn-ghost btn-sm" data-i18n="publish.open">Открыть</a>
         </div>
         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScTK-kN09mTVpGyAkB-Z28nZbETzqvYVmSvu2VCEB-wc2A8jQ/viewform?embedded=true"
                 height="900" loading="lazy"></iframe>
@@ -54,7 +63,7 @@
     </div>
   </main>
 
-  <footer><div class="container">© 2026 Morozhka Apps</div></footer>
-  <script type="module" src="js/nav.js?v=19"></script>
+  <footer><div class="container" data-i18n="footer">© 2026 Morozhka Apps</div></footer>
+  <script type="module" src="js/nav.js?v=20"></script>
 </body>
 </html>
