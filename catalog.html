@@ -9,11 +9,11 @@
     (function () {
       var t = localStorage.getItem('theme') || 'system';
       var l = localStorage.getItem('lang') || 'ru';
-      document.documentElement.dataset.theme = t;
-      document.documentElement.lang = l;
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('lang', l);
     })();
   </script>
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
 <body>
   <header>
@@ -42,7 +42,7 @@
   </main>
 
   <footer><div class="container" data-i18n="footer">© 2026 Morozhka Apps</div></footer>
-  <script type="module" src="js/catalog.js?v=20"></script>
-  <script type="module" src="js/nav.js?v=20"></script>
+  <script type="module" src="js/catalog.js?v=30"></script>
+  <script type="module" src="js/nav.js?v=30"></script>
 </body>
 </html>
