@@ -44,7 +44,8 @@
     "available": "available",
     "soon": "soon",
     "download": "Download APK",
-    "download_soon": "Coming soon"
+    "download_soon": "Coming soon",
+    "age": "Age rating"
   },
     "genre": {
     "apk": "APK",
