@@ -46,25 +46,35 @@
     "download": "APK herunterladen",
     "download_soon": "Bald"
   },
-  "genre": {
-    "arcade": "Arcade",
-    "puzzle": "Puzzle",
+    "genre": {
+    "apk": "APK",
+    "game": "Spiel",
+    "app": "App",
     "action": "Action",
-    "strategy": "Strategie",
-    "rpg": "Rollenspiel",
-    "simulation": "Simulation",
-    "racing": "Rennen",
     "adventure": "Abenteuer",
-    "horror": "Horror",
-    "platformer": "Plattformspiel",
-    "shooter": "Shooter",
-    "other": "Sonstiges"
+    "strategy": "Strategie",
+    "simulation": "Simulation",
+    "rpg": "Rollenspiel",
+    "puzzle": "Puzzle",
+    "racing": "Sport & Rennen",
+    "casual": "Gelegenheitsspiel",
+    "arcade": "Arcade",
+    "shooter": "Shooter"
   },
-    "tag": {
-    "шутер": "Shooter",
+  "tag": {
+    "игра": "Spiel",
+    "apk": "APK",
+    "приложение": "App",
     "экшен": "Action",
+    "приключение": "Abenteuer",
+    "стратегия": "Strategie",
+    "симулятор": "Simulation",
+    "ролевые": "Rollenspiel",
+    "головоломка": "Puzzle",
+    "спортивные и гонки": "Sport & Rennen",
+    "казуальные": "Gelegenheitsspiel",
     "аркада": "Arcade",
-    "казуальная": "Casual",
+    "шутер": "Shooter",
     "2D": "2D"
   },
   "publish": {
