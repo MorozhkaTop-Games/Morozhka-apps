@@ -107,10 +107,11 @@ function render(a) {
 
         <div class="section">
           <div class="section-title">${esc(t('app.info'))}</div>
-          <div class="info-grid">
+            <div class="info-grid">
             ${a.version ? `<div class="info-row"><span class="k">${esc(t('app.version'))}</span><span class="v">${esc(a.version)}</span></div>` : ''}
             ${a.size ? `<div class="info-row"><span class="k">${esc(t('app.size'))}</span><span class="v">${esc(localizeSize(loc(a, 'size')))}</span></div>` : ''}
             ${a.updated_at ? `<div class="info-row"><span class="k">${esc(t('app.updated'))}</span><span class="v">${esc(a.updated_at)}</span></div>` : ''}
+            ${a.age_rating ? `<div class="info-row"><span class="k">${esc(t('app.age'))}</span><span class="v">${esc(a.age_rating)}</span></div>` : ''}
             <div class="info-row"><span class="k">${esc(t('app.status'))}</span><span class="v">${soon ? esc(t('app.soon')) : esc(t('app.available'))}</span></div>
           </div>
         </div>
