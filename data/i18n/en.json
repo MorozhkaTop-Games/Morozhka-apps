@@ -46,25 +46,35 @@
     "download": "Download APK",
     "download_soon": "Coming soon"
   },
-  "genre": {
-    "arcade": "Arcade",
-    "puzzle": "Puzzle",
+    "genre": {
+    "apk": "APK",
+    "game": "Game",
+    "app": "App",
     "action": "Action",
-    "strategy": "Strategy",
-    "rpg": "RPG",
-    "simulation": "Simulation",
-    "racing": "Racing",
     "adventure": "Adventure",
-    "horror": "Horror",
-    "platformer": "Platformer",
-    "shooter": "Shooter",
-    "other": "Other"
+    "strategy": "Strategy",
+    "simulation": "Simulation",
+    "rpg": "RPG",
+    "puzzle": "Puzzle",
+    "racing": "Sports & Racing",
+    "casual": "Casual",
+    "arcade": "Arcade",
+    "shooter": "Shooter"
   },
-    "tag": {
-    "шутер": "shooter",
-    "экшен": "action",
-    "аркада": "arcade",
-    "казуальная": "casual",
+  "tag": {
+    "игра": "Game",
+    "apk": "APK",
+    "приложение": "App",
+    "экшен": "Action",
+    "приключение": "Adventure",
+    "стратегия": "Strategy",
+    "симулятор": "Simulation",
+    "ролевые": "RPG",
+    "головоломка": "Puzzle",
+    "спортивные и гонки": "Sports & Racing",
+    "казуальные": "Casual",
+    "аркада": "Arcade",
+    "шутер": "Shooter",
     "2D": "2D"
   },
   "publish": {
