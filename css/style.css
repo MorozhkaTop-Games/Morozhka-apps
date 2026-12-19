@@ -921,3 +921,18 @@ footer {
 @media (prefers-color-scheme: dark) {
   [data-theme="system"] .download-box { background: rgba(23, 33, 44, 0.72); }
 }
+
+/* --- Отзывы (Giscus) --- */
+.reviews-section { margin-top: 32px; }
+.giscus {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+[data-theme="dark"] .giscus,
+[data-theme="system"] .giscus { background: rgba(23, 33, 44, 0.72); }
+[data-theme="winter"] .giscus { background: rgba(255, 255, 255, 0.72); }
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .giscus { background: rgba(23, 33, 44, 0.72); }
+}
