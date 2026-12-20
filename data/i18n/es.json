@@ -22,6 +22,20 @@
     "about_3_text": "Descargas vía GitHub Releases, tamaños abiertos, versiones honestas.",
     "footer_note": "Hecho a mano. Se actualiza cuando llegan nuevos juegos."
   },
+  "about": {
+    "title": "Acerca de",
+    "subtitle": "Una pequeña tienda de juegos para Android escogidos a mano",
+    "p1": "Morozhka Apps es un pequeño catálogo de juegos y apps para Android. Cada app se revisa a mano: sin virus, sin publicidad intrusiva ni cargos ocultos.",
+    "principles": "Principios",
+    "p1_title": "Revisado a mano",
+    "p1_text": "Cada app se revisa antes de publicarse.",
+    "p2_title": "Contacto directo con los autores",
+    "p2_text": "Las reseñas y preguntas van directamente al desarrollador.",
+    "p3_title": "Sin cargos ocultos",
+    "p3_text": "Todas las apps son gratis. Las donaciones se indican en la descripción.",
+    "contacts": "Contactos",
+    "contact_note": "Escribe una reseña en la página de la app o abre un Issue."
+  },
   "catalog": {
     "title": "Catálogo",
     "subtitle": "Elige una sección",
