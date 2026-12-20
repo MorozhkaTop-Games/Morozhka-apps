@@ -44,12 +44,24 @@
     </div>
   </header>
 
-  <main class="container">
+    <main class="container">
     <div class="page-header">
       <h1 data-i18n="catalog.title">Каталог</h1>
       <p data-i18n="catalog.subtitle">Выберите раздел</p>
     </div>
+
+    <div class="catalog-toolbar">
+      <input type="search" id="catalog-search" class="catalog-search"
+             placeholder="Поиск…" data-i18n-attr="placeholder:catalog.search">
+      <select id="catalog-sort" class="ctrl-select" aria-label="Sort">
+        <option value="updated" data-i18n="catalog.sort_updated">По обновлению</option>
+        <option value="title" data-i18n="catalog.sort_title">По названию</option>
+        <option value="title_desc" data-i18n="catalog.sort_title_desc">По названию (Я→А)</option>
+      </select>
+    </div>
+
     <div id="filters" class="filters"></div>
+    <div id="count" class="catalog-count"></div>
     <div id="apps" class="apps-grid">
       <div class="empty" data-i18n="catalog.loading">Загрузка…</div>
     </div>
