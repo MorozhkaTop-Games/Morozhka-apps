@@ -45,7 +45,8 @@
     "error": "Could not load the catalog",
     "soon": "soon",
     "not_found": "App not found",
-    "not_set": "No app specified"
+    "not_set": "No app specified",
+    "found": "Found"
   },
   "app": {
     "description": "Description",
