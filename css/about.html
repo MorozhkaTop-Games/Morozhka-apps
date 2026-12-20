@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О сайте — Morozhka Apps</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || 'system';
+      var l = localStorage.getItem('lang') || 'ru';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('lang', l);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=31">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img class="brand-mark" src="favicon.png" alt="">
+        Morozhka <em>Apps</em>
+      </a>
+      <nav>
+        <a href="catalog.html" data-i18n="nav.catalog">Каталог</a>
+        <a href="news.html" data-i18n="nav.news">Новости</a>
+        <a href="publish.html" data-i18n="nav.publish">Публикация</a>
+        <a href="about.html" class="active" data-i18n="nav.about">О сайте</a>
+      </nav>
+      <div class="header-controls"></div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:760px;padding-top:24px;padding-bottom:64px">
+    <div class="page-header">
+      <h1 data-i18n="about.title">О сайте</h1>
+      <p data-i18n="about.subtitle">Маленький магазин избранных игр для Android</p>
+    </div>
+
+    <div class="section">
+      <p data-i18n="about.p1">Morozhka Apps — небольшой каталог игр и приложений для Android. Каждое приложение проверено вручную: мы не размещаем вирусы, навязчивую рекламу и скрытые платежи.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title" data-i18n="about.principles">Принципы</div>
+      <div class="home-grid">
+        <article class="home-card">
+          <h3 data-i18n="about.p1_title">Проверено вручную</h3>
+          <p data-i18n="about.p1_text">Каждое приложение проверено перед публикацией.</p>
+        </article>
+        <article class="home-card">
+          <h3 data-i18n="about.p2_title">Прямая связь с авторами</h3>
+          <p data-i18n="about.p2_text">Отзывы и вопросы уходят напрямую разработчику.</p>
+        </article>
+        <article class="home-card">
+          <h3 data-i18n="about.p3_title">Без скрытых платежей</h3>
+          <p data-i18n="about.p3_text">Все приложения бесплатны. О донате указано в описании.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title" data-i18n="about.contacts">Контакты</div>
+      <p>
+        GitHub: <a href="https://github.com/MorozhkaTop-Games/Morozhka-apps" target="_blank" rel="noopener">MorozhkaTop-Games/Morozhka-apps</a><br>
+        <span data-i18n="about.contact_note">Пишите в отзывы на странице приложения или создавайте Issue.</span>
+      </p>
+    </div>
+  </main>
+
+  <footer><div class="container" data-i18n="footer">© 2026 Morozhka Apps</div></footer>
+  <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+  <script type="module" src="js/nav.js?v=31"></script>
+</body>
+</html>
