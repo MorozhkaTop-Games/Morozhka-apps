@@ -44,7 +44,8 @@
     "error": "Katalog konnte nicht geladen werden",
     "soon": "bald",
     "not_found": "App nicht gefunden",
-    "not_set": "Keine App angegeben"
+    "not_set": "Keine App angegeben",
+    "found": "Gefunden"
   },
   "app": {
     "description": "Beschreibung",
