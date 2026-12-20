@@ -1,5 +1,5 @@
 {
-  "nav": { "catalog": "Katalog", "publish": "Veröffentlichen" },
+  "nav": { "catalog": "Katalog", "news": "Neuigkeiten", "publish": "Veröffentlichen", "about": "Über" },
   "theme": {
     "system": "System",
     "light": "Hell",
