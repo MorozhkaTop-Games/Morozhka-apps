@@ -45,7 +45,8 @@
     "error": "No se pudo cargar el catálogo",
     "soon": "pronto",
     "not_found": "App no encontrada",
-    "not_set": "App no especificada"
+    "not_set": "App no especificada",
+    "found": "Encontrados"
   },
   "app": {
     "description": "Descripción",
