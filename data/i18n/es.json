@@ -1,5 +1,5 @@
 {
-  "nav": { "catalog": "Catálogo", "publish": "Publicar" },
+  "nav": { "catalog": "Catálogo", "news": "Noticias", "publish": "Publicar", "about": "Acerca de" },
   "theme": {
     "system": "Sistema",
     "light": "Claro",
