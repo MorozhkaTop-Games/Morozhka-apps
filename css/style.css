@@ -936,3 +936,38 @@ footer {
 @media (prefers-color-scheme: dark) {
   [data-theme="system"] .giscus { background: rgba(23, 33, 44, 0.72); }
 }
+
+/* --- Каталог: поиск и сортировка --- */
+.catalog-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.catalog-search {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.catalog-toolbar .ctrl-select {
+  flex: 0 0 auto;
+  min-width: 170px;
+}
+.catalog-count {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+  min-height: 18px;
+}
+
+/* Плавное появление карточек */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.app-card.appear {
+  opacity: 0;
+  animation: cardIn 0.35s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-card.appear { opacity: 1; animation: none; }
+}
