@@ -67,11 +67,11 @@
       "slug": "rumble-sparks-2",
       "title": "Rumble Sparks 2",
       "author": "MorozhkaTop Games",
-      "icon": "https://i.ibb.co/39d0Gyf2/386-20260911202054.png",
+      "icon": "https://i.ibb.co/XkD5DK0S/logo-rs-winter2027.png",
       "category": "action",
       "version": "1.4",
-      "size": "84.4 МБ",
-      "updated_at": "2026-10-23",
+      "size": "97.1 МБ",
+      "updated_at": "2026-12-23",
       "short": "Экшен сверху с двумя джойстиками и коллекционированием бойцов",
       "short_en": "A top-down action game with dual joysticks and fighter collecting",
       "short_be": "Экшан зверху з двума джойсцікамі і калекцыянаваннем байцоў",
@@ -85,18 +85,17 @@
       "description_de": "Rumble Sparks 2 ist ein Top-Down-2D-Actionspiel. Die Steuerung basiert auf zwei virtuellen Joysticks: einer für Bewegung, der andere für Angriff und Schießen. Die Steuerung ist in wenigen Sekunden erlernt, was das Spiel einem breiten Publikum zugänglich macht.\n\nDas Spiel bietet verschiedene Charaktere. Sie können zufällig aus Kisten erhalten werden, was ein Sammel- und Vielfaltselement hinzufügt. Jeder Kämpfer hat unterschiedliche Werte, daher beeinflusst die Heldenwahl die Kampftaktik.\n\nDas Hauptziel in jedem Match ist, den Gegner durch Schüsse und Angriffe zu besiegen. Die Kämpfe sind dynamisch, aber die Mechanik bleibt einfach und klar.\n\nEine Besonderheit ist das Quest-Belohnungssystem. Für das Abschließen von Aufgaben erhält der Spieler Quest-Währung. Zum Beispiel bringt eine Quest fünf Einheiten dieser Währung. Angesammelte Währung schaltet einen speziellen Erfolge-Tab frei, in dem für eine bestimmte Menge Währung zusätzliche Boni und Belohnungen vergeben werden. Das schafft schrittweisen Fortschritt und zusätzliche Motivation, Aufgaben zu erledigen.\n\nDie Grundstimmung des Spiels ist leicht und fröhlich. Es richtet sich an ein Gelegenheitspublikum, das aktives, aber nicht sonderlich anspruchsvolles Gameplay genießen möchte.",
       "description_es": "Rumble Sparks 2 es un juego de acción 2D con vista cenital. El control se basa en dos joysticks virtuales: uno se encarga del movimiento y el otro de los ataques y el disparo. Se aprende en un par de segundos, lo que hace el juego accesible a un público amplio.\n\nEl juego presenta varios personajes. Se pueden obtener de cajas de forma aleatoria, lo que añade un elemento de colección y variedad. Cada luchador tiene estadísticas distintas, por lo que la elección del héroe afecta a la táctica de combate.\n\nEl objetivo principal en cada partida es derrotar al oponente causándole daño con disparos y ataques. Los combates son dinámicos, pero la mecánica sigue siendo simple y clara.\n\nUna característica especial es el sistema de recompensas de misiones. Al completar tareas, el jugador obtiene moneda de misión. Por ejemplo, una misión puede dar cinco unidades de esa moneda. La moneda acumulada desbloquea una pestaña especial de logros, donde se otorgan bonificaciones y recompensas extra por cierta cantidad de moneda. Esto crea un progreso gradual y da motivación adicional para completar tareas.\n\nEl ambiente general del juego es ligero y alegre. Está dirigido a un público casual que quiere pasar el rato con una jugabilidad activa pero poco exigente.",
       "screenshots": [
-        "https://i.ibb.co/8Lk4v9RF/322-20261015151544.png",
-        "https://i.ibb.co/S7c0bvrT/321-20261015152006.png",
-        "https://i.ibb.co/JWYjwQkk320-20261015151630.png",
-        "https://i.ibb.co/GfDcc7XC/319-20261015151751.png",
-        "https://i.ibb.co/gFhycjDt/307-20261015151813.png",
-        "https://i.ibb.co/7Nng84VG/220-20261015151459.png"
+        "https://i.ibb.co/Rpy909Gm/489-20261220190652.png",
+        "https://i.ibb.co/F4mwbBxh/489-20261220185226.png",
+        "https://i.ibb.co/rfRTx86Y/489-20261220190142.png",
+        "https://i.ibb.co/TMSvRCnn/489-20261220190206.png",
+        "https://i.ibb.co/N6gMrZRY/489-20261220190402.png"
       ],
-      "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Rumble-Sparks-2/RumbleSparks2_V1.4.apk",
+      "download_url": "https://github.com/MorozhkaTop-Games/Morozhka-files/releases/download/Rumble-Sparks-2/RumbleSparks2_V1.5.apk",
       "download_available": true,
       "tags": ["экшен", "2D"],
       "status": "published",
-      "age_rating": "6+"
+      "age_rating": "7+"
     },
     {
       "slug": "rumble-sparks",
